@@ -1,0 +1,9 @@
+product,stock,lead,Daily units,Cover days,Reorder at,Action
+Serum,220,10,34.79,6.32,453,Review
+Cleanser,950,7,36.32,26.16,364,Hold
+SPF 50,350,12,37.25,9.4,559,Review
+Toner,480,8,36.86,13.02,406,Hold
+Night cream,210,9,36.79,5.71,442,Review
+Lip balm,700,5,38.5,18.18,308,Hold
+Face mask,950,8,36.93,25.73,407,Hold
+Body lotion,380,10,34.39,11.05,448,Review

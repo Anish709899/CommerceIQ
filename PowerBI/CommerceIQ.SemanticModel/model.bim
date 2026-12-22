@@ -1,0 +1,668 @@
+{
+  "name": "CommerceIQ",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Placed",
+            "dataType": "double",
+            "sourceColumn": "Placed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Kept",
+            "dataType": "double",
+            "sourceColumn": "Kept",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Net",
+            "dataType": "double",
+            "sourceColumn": "Net",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PreAd",
+            "dataType": "double",
+            "sourceColumn": "PreAd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Active",
+            "dataType": "double",
+            "sourceColumn": "Active",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Acquired",
+            "dataType": "double",
+            "sourceColumn": "Acquired",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderValue",
+            "dataType": "double",
+            "sourceColumn": "OrderValue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Growth",
+            "dataType": "double",
+            "sourceColumn": "Growth",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUM(Sales[Net])",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Orders",
+            "expression": "SUM(Sales[Placed])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Contribution",
+            "expression": "SUM(Sales[PreAd])",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "New buyers",
+            "expression": "SUM(Sales[Acquired])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Average order",
+            "expression": "DIVIDE([Revenue],SUM(Sales[Kept]))",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Margin",
+            "expression": "DIVIDE([Contribution],[Revenue])",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Month = text, Placed = nullable number, Kept = nullable number, Net = nullable number, PreAd = nullable number, Active = nullable number, Acquired = nullable number, OrderValue = nullable number, Growth = nullable number], {{\"2024-01\",5018,4441,2694143.8999999999,933316.0600000001,4293,4293,606.65,null},{\"2024-02\",4632,4067,2473879.7999999998,845941.4399999999,3937,3657,608.28,-8.18},{\"2024-03\",5151,4574,2735308.2000000002,940349.63,4412,3864,598.01,10.57},{\"2024-04\",5165,4586,2785164.5,960770.13,4382,3522,607.32,1.82},{\"2024-05\",5392,4765,2976541.8999999999,1036145.6,4579,3441,624.67,6.87},{\"2024-06\",5234,4635,2852988.7000000002,986319.9300000001,4464,3116,615.53,-4.15},{\"2024-07\",5557,4903,2960592.5,1015990.17,4714,2931,603.83,3.77},{\"2024-08\",5746,5080,3023462.1000000001,1031046.3199999999,4878,2797,595.17,2.12},{\"2024-09\",5411,4761,2891606.3999999999,991777.4399999999,4570,2467,607.35,-4.36},{\"2024-10\",7794,6863,4174576.1000000001,1441050.3700000001,6481,3294,608.27,44.37},{\"2024-11\",7531,6662,4013588.5,1384936.99,6309,2795,602.46,-3.86},{\"2024-12\",6000,5300,3192132.3999999999,1097559.0700000001,5088,2040,602.29,-20.47},{\"2025-01\",6042,5410,3282429.6000000001,1135380.1899999999,5159,1895,606.73,2.83},{\"2025-02\",5538,4894,2932277.7000000002,1014641.28,4698,1596,599.16,-10.67},{\"2025-03\",6210,5473,3287941.0,1124637.4399999999,5221,1518,600.76,12.13},{\"2025-04\",6138,5384,3234461.1000000001,1108160.97,5176,1432,600.75,-1.63},{\"2025-05\",6482,5746,3473927.5,1199850.1799999999,5472,1417,604.58,7.4},{\"2025-06\",6122,5401,3239846.3999999999,1113821.04,5183,1215,599.86,-6.74},{\"2025-07\",6600,5846,3562457.3999999999,1232842.25,5606,1203,609.38,9.96},{\"2025-08\",6598,5862,3539412.3999999999,1216067.0800000001,5566,1073,603.79,-0.65},{\"2025-09\",6500,5763,3488196.8999999999,1202716.03,5472,975,605.27,-1.45},{\"2025-10\",9142,8118,4882704.2000000002,1677949.1100000001,7598,1218,601.47,39.98},{\"2025-11\",9042,8014,4797133.2999999998,1653529.02,7509,1041,598.59,-1.75},{\"2025-12\",6915,6151,3660351.3999999999,1261375.8200000001,5846,717,595.08,-23.7}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Ads",
+        "columns": [
+          {
+            "name": "Source",
+            "dataType": "string",
+            "sourceColumn": "Source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Spend",
+            "dataType": "double",
+            "sourceColumn": "Spend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Attributed",
+            "dataType": "double",
+            "sourceColumn": "Attributed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Acquired",
+            "dataType": "double",
+            "sourceColumn": "Acquired",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ratio",
+            "dataType": "double",
+            "sourceColumn": "Ratio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cost",
+            "dataType": "double",
+            "sourceColumn": "Cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Net",
+            "dataType": "double",
+            "sourceColumn": "Net",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "After ads",
+            "expression": "SUM(Ads[Net])",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "ROAS",
+            "expression": "DIVIDE(SUM(Ads[Attributed]),SUM(Ads[Spend]))",
+            "formatString": "0.00\"x\""
+          },
+          {
+            "name": "Acquisition cost",
+            "expression": "DIVIDE(SUM(Ads[Spend]),SUM(Ads[Acquired]))",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Ad spend",
+            "expression": "SUM(Ads[Spend])",
+            "formatString": "₹#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ads",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Source = text, Spend = nullable number, Attributed = nullable number, Acquired = nullable number, Ratio = nullable number, Cost = nullable number, Net = nullable number], {{\"Search\",3653932,24613936.3999999985,16508,6.74,221.34,4800242.3300000001},{\"Instagram\",3684014,19317436.1000000015,12822,5.24,287.32,2979675.54},{\"Facebook\",3666730,9520038.6999999993,6275,2.6,584.34,-391992.86}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Customers",
+        "columns": [
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "People",
+            "dataType": "double",
+            "sourceColumn": "People",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Frequency",
+            "dataType": "double",
+            "sourceColumn": "Frequency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Amount",
+            "dataType": "double",
+            "sourceColumn": "Amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ValueKept",
+            "dataType": "double",
+            "sourceColumn": "ValueKept",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Buyers",
+            "expression": "SUM(Customers[People])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Spend per buyer",
+            "expression": "DIVIDE(SUMX(Customers,Customers[People]*Customers[Amount]),[Buyers])",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Orders per buyer",
+            "expression": "DIVIDE(SUMX(Customers,Customers[People]*Customers[Frequency]),[Buyers])",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Segment = text, People = nullable number, Frequency = nullable number, Amount = nullable number, ValueKept = nullable number], {{\"Champions\",3517,5.01,3451.3,1269.49},{\"Inactive\",24675,1.97,1197.64,427.52},{\"Occasional\",8096,2.0,1198.75,427.67},{\"Regular\",12898,3.56,2027.7,714.14},{\"Single purchase\",4331,1.0,601.89,215.08}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Retention",
+        "columns": [
+          {
+            "name": "Cohort",
+            "dataType": "string",
+            "sourceColumn": "Cohort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Size",
+            "dataType": "double",
+            "sourceColumn": "Size",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M1",
+            "dataType": "double",
+            "sourceColumn": "M1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M2",
+            "dataType": "double",
+            "sourceColumn": "M2",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M3",
+            "dataType": "double",
+            "sourceColumn": "M3",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M6",
+            "dataType": "double",
+            "sourceColumn": "M6",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M12",
+            "dataType": "double",
+            "sourceColumn": "M12",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Month 1",
+            "expression": "IF(HASONEVALUE(Retention[Cohort]),MAX(Retention[M1])/100)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Month 2",
+            "expression": "IF(HASONEVALUE(Retention[Cohort]),MAX(Retention[M2])/100)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Month 3",
+            "expression": "IF(HASONEVALUE(Retention[Cohort]),MAX(Retention[M3])/100)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Month 6",
+            "expression": "IF(HASONEVALUE(Retention[Cohort]),MAX(Retention[M6])/100)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Month 12",
+            "expression": "IF(HASONEVALUE(Retention[Cohort]),MAX(Retention[M12])/100)",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Retention",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Cohort = text, Size = nullable number, M1 = nullable number, M2 = nullable number, M3 = nullable number, M6 = nullable number, M12 = nullable number], {{\"2024-01\",4293,6.52,7.08,7.31,8.43,8.04},{\"2024-02\",3657,6.67,7.33,7.19,8.09,7.77},{\"2024-03\",3864,7.19,7.4,7.22,7.4,8.72},{\"2024-04\",3522,7.58,6.7,8.06,10.05,8.18},{\"2024-05\",3441,7.12,7.56,8.2,10.43,8.57},{\"2024-06\",3116,8.34,8.66,8.09,8.15,8.86},{\"2024-07\",2931,9.45,7.64,11.05,8.43,9.14},{\"2024-08\",2797,8.44,10.73,9.19,7.62,9.51},{\"2024-09\",2467,10.78,11.27,8.23,8.27,9.53},{\"2024-10\",3294,10.56,8.2,8.83,8.41,13.21},{\"2024-11\",2795,8.16,9.84,7.8,9.02,12.38},{\"2024-12\",2040,8.04,7.89,8.38,7.4,9.22},{\"2025-01\",1895,7.81,8.97,7.28,9.76,null},{\"2025-02\",1596,8.9,7.21,8.65,9.27,null},{\"2025-03\",1518,7.71,7.38,8.5,8.89,null},{\"2025-04\",1432,10.27,8.31,10.27,12.99,null},{\"2025-05\",1417,8.61,9.95,8.75,11.86,null},{\"2025-06\",1215,9.3,9.71,9.3,8.97,null},{\"2025-07\",1203,9.89,10.47,12.39,null,null},{\"2025-08\",1073,8.67,12.21,12.67,null,null},{\"2025-09\",975,13.23,11.69,9.74,null,null},{\"2025-10\",1218,13.71,8.54,null,null,null},{\"2025-11\",1041,8.84,null,null,null,null},{\"2025-12\",717,null,null,null,null,null}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stock",
+        "columns": [
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Available",
+            "dataType": "double",
+            "sourceColumn": "Available",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lead",
+            "dataType": "double",
+            "sourceColumn": "Lead",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Daily",
+            "dataType": "double",
+            "sourceColumn": "Daily",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cover",
+            "dataType": "double",
+            "sourceColumn": "Cover",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Threshold",
+            "dataType": "double",
+            "sourceColumn": "Threshold",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "On hand",
+            "expression": "SUM(Stock[Available])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Reorder level",
+            "expression": "SUM(Stock[Threshold])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Days left",
+            "expression": "DIVIDE(SUM(Stock[Available]),SUM(Stock[Daily]))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Alerts",
+            "expression": "COUNTROWS(FILTER(Stock,Stock[Available]<=Stock[Threshold]))+0",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stock",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Product = text, Available = nullable number, Lead = nullable number, Daily = nullable number, Cover = nullable number, Threshold = nullable number, Status = text], {{\"Serum\",220,10,34.79,6.32,453,\"Review\"},{\"Cleanser\",950,7,36.32,26.16,364,\"Hold\"},{\"SPF 50\",350,12,37.25,9.4,559,\"Review\"},{\"Toner\",480,8,36.86,13.02,406,\"Hold\"},{\"Night cream\",210,9,36.79,5.71,442,\"Review\"},{\"Lip balm\",700,5,38.5,18.18,308,\"Hold\"},{\"Face mask\",950,8,36.93,25.73,407,\"Hold\"},{\"Body lotion\",380,10,34.39,11.05,448,\"Review\"}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Channels",
+        "columns": [
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "Channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Placed",
+            "dataType": "double",
+            "sourceColumn": "Placed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Net",
+            "dataType": "double",
+            "sourceColumn": "Net",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PreAd",
+            "dataType": "double",
+            "sourceColumn": "PreAd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rate",
+            "dataType": "double",
+            "sourceColumn": "Rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReturnPct",
+            "dataType": "double",
+            "sourceColumn": "ReturnPct",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Channel sales",
+            "expression": "SUM(Channels[Net])",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Channel margin",
+            "expression": "DIVIDE(SUM(Channels[PreAd]),[Channel sales])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Channel orders",
+            "expression": "SUM(Channels[Placed])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Channel contribution",
+            "expression": "SUM(Channels[PreAd])",
+            "formatString": "₹#,##0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Channels",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Channel = text, Placed = nullable number, Net = nullable number, PreAd = nullable number, Rate = nullable number, ReturnPct = nullable number], {{\"Amazon\",56967,30508632.8999999985,9905255.8200000003,32.47,7.47},{\"Flipkart\",40486,21352545.6000000015,6449448.5199999996,30.2,9.02},{\"D2C\",34580,18636361.6000000015,8490577.1799999997,45.56,7.34},{\"Myntra\",17927,9657583.8000000007,2760892.04,28.59,7.11}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Delivery",
+        "columns": [
+          {
+            "name": "Speed",
+            "dataType": "string",
+            "sourceColumn": "Speed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sent",
+            "dataType": "double",
+            "sourceColumn": "Sent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Duration",
+            "dataType": "double",
+            "sourceColumn": "Duration",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cases",
+            "dataType": "double",
+            "sourceColumn": "Cases",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rate",
+            "dataType": "double",
+            "sourceColumn": "Rate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Returned",
+            "dataType": "double",
+            "sourceColumn": "Returned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReturnPct",
+            "dataType": "double",
+            "sourceColumn": "ReturnPct",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Return rate",
+            "expression": "DIVIDE(SUM(Delivery[Returned]),SUM(Delivery[Sent]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Ticket rate",
+            "expression": "DIVIDE(SUM(Delivery[Cases]),SUM(Delivery[Sent]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Shipped",
+            "expression": "SUM(Delivery[Sent])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Returns",
+            "expression": "SUM(Delivery[Returned])",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Delivery",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Speed = text, Sent = nullable number, Duration = nullable number, Cases = nullable number, Rate = nullable number, Returned = nullable number, ReturnPct = nullable number], {{\"Late\",54469,6.68,9742,17.89,7224,13.26},{\"On time\",89481,3.61,3535,3.95,4027,4.5}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Demand",
+        "columns": [
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ShortTerm",
+            "dataType": "double",
+            "sourceColumn": "ShortTerm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LongTerm",
+            "dataType": "double",
+            "sourceColumn": "LongTerm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recent",
+            "dataType": "double",
+            "sourceColumn": "Recent",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Next 30 days",
+            "expression": "SUM(Demand[ShortTerm])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Last 30 days",
+            "expression": "SUM(Demand[Recent])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Next 90 days",
+            "expression": "SUM(Demand[LongTerm])",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Demand",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Product = text, ShortTerm = nullable number, LongTerm = nullable number, Recent = nullable number], {{\"Serum\",1044,3131,1043},{\"Cleanser\",1090,3269,1096},{\"SPF 50\",1118,3352,1106},{\"Toner\",1106,3317,1097},{\"Night cream\",1104,3311,1102},{\"Lip balm\",1155,3465,1142},{\"Face mask\",1108,3324,1095},{\"Body lotion\",1032,3095,1040}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Errors",
+        "columns": [
+          {
+            "name": "Method",
+            "dataType": "string",
+            "sourceColumn": "Method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units",
+            "dataType": "double",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Relative",
+            "dataType": "double",
+            "sourceColumn": "Relative",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "WAPE",
+            "expression": "IF(HASONEVALUE(Errors[Method]),MAX(Errors[Relative])/100)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "MAE",
+            "expression": "IF(HASONEVALUE(Errors[Method]),MAX(Errors[Units]))",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Errors",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Method = text, Units = nullable number, Relative = nullable number], {{\"28-day mean\",12.51,34.44},{\"Last week\",14.14,38.92}})"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

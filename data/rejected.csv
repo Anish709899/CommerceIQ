@@ -1,0 +1,41 @@
+id,day,customer,channel,source,product,units,discount,status,days,ticket
+51,2024-01-01,,D2C,Search,Cleanser,2,10,Kept,6,False
+52,2024-01-01,,Amazon,Search,Night cream,1,0,Returned,6,True
+53,2024-01-01,,D2C,Instagram,Body lotion,2,10,Returned,7,False
+54,2024-01-01,,Flipkart,Search,Lip balm,2,10,Kept,5,False
+55,2024-01-01,,D2C,Search,Cleanser,1,20,Kept,4,False
+56,2024-01-01,,Amazon,Organic,Toner,2,0,Kept,6,False
+57,2024-01-01,,Myntra,Search,Serum,1,0,Kept,5,False
+58,2024-01-01,,Myntra,Instagram,Lip balm,1,10,Kept,4,False
+59,2024-01-01,,Amazon,Organic,Cleanser,1,10,Kept,6,False
+60,2024-01-01,,Amazon,Organic,Serum,1,10,Returned,4,False
+61,2024-01-01,,Amazon,Organic,Body lotion,1,20,Kept,7,False
+62,2024-01-01,,D2C,Search,Lip balm,1,0,Kept,2,False
+63,2024-01-01,,Amazon,Search,Body lotion,1,0,Kept,5,False
+64,2024-01-01,,Flipkart,Organic,Night cream,1,20,Kept,5,False
+65,2024-01-01,,Amazon,Instagram,Body lotion,1,10,Kept,2,False
+66,2024-01-01,,D2C,Search,Serum,1,20,Kept,3,False
+67,2024-01-01,,Amazon,Search,Night cream,1,20,Kept,4,False
+68,2024-01-01,,D2C,Search,Serum,1,20,Kept,3,False
+69,2024-01-01,,Amazon,Organic,Cleanser,1,10,Kept,2,False
+70,2024-01-01,,Myntra,Instagram,Toner,2,0,Kept,2,False
+71,2024-01-01,2336.0,Amazon,Facebook,Cleanser,-1,0,Kept,5,False
+72,2024-01-01,24373.0,Flipkart,Organic,Night cream,-1,0,Kept,3,False
+73,2024-01-01,46592.0,Flipkart,Organic,Night cream,-1,0,Kept,7,False
+74,2024-01-01,53428.0,D2C,Facebook,Lip balm,-1,10,Kept,5,False
+75,2024-01-01,38965.0,D2C,Organic,Night cream,-1,0,Kept,5,False
+76,2024-01-01,13724.0,Amazon,Organic,Lip balm,-1,20,Cancelled,0,False
+77,2024-01-01,47143.0,Amazon,Instagram,Cleanser,-1,0,Kept,2,False
+78,2024-01-01,50508.0,D2C,Organic,Toner,-1,20,Kept,4,False
+79,2024-01-01,53360.0,D2C,Instagram,SPF 50,-1,20,Kept,4,False
+80,2024-01-01,46014.0,D2C,Organic,Face mask,-1,0,Cancelled,0,True
+81,invalid,10368.0,Amazon,Instagram,Face mask,1,0,Kept,4,False
+82,invalid,21733.0,D2C,Organic,Toner,2,10,Kept,4,False
+83,invalid,14478.0,Myntra,Instagram,Night cream,1,0,Kept,5,False
+84,invalid,55863.0,Amazon,Instagram,Serum,1,10,Kept,2,False
+85,invalid,1785.0,D2C,Organic,Face mask,1,10,Kept,2,False
+86,invalid,11195.0,D2C,Facebook,Cleanser,1,10,Kept,6,False
+87,invalid,38227.0,Amazon,Organic,Toner,2,0,Kept,5,False
+88,invalid,24985.0,Amazon,Search,Night cream,2,0,Kept,5,False
+89,invalid,17741.0,D2C,Organic,Cleanser,1,20,Kept,3,False
+90,invalid,30091.0,D2C,Search,Face mask,2,20,Kept,3,False

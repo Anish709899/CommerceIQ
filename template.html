@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>CommerceIQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f4;color:#163038;font:15px/1.55 system-ui}
+header{background:#10323a;color:white;padding:26px 5% 0}
+strong{font-size:25px;letter-spacing:-1px}
+small{display:block;color:#aae3d6}
+nav{display:flex;overflow:auto;margin-top:19px;gap:8px}
+button,select{font:inherit;border:none;cursor:pointer;padding:10px 15px;border-radius:8px;background:white;color:inherit}
+button{background:transparent;color:#c6dcde;border-radius:8px 8px 0 0}
+button.active{background:#f1f5f4;color:#10323a}
+main{width:94%;max-width:1150px;margin:30px auto}
+h1{letter-spacing:-1px;font-size:clamp(24px,4vw,34px);margin:0}
+p{max-width:780px;color:#46626b}
+section,.card{padding:20px;background:white;border:1px solid #dde7e6;border-radius:14px;overflow:auto;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.card{color:#49646b}
+.card b{display:block;color:#10323a;font-size:21px}
+select{border:1px solid #bed3d1;margin-bottom:15px}
+.row{display:grid;grid-template-columns:minmax(72px,105px) minmax(45px,1fr) minmax(88px,120px);gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.track{background:#f0f4f3;border-radius:4px}
+i{display:block;height:13px;background:#098673;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px;white-space:nowrap;border-bottom:1px solid #e8eeee}
+th{color:#406069;font-size:13px;background:#f4f8f8}
+td:first-child,th:first-child{text-align:left}
+tr:hover{background:#eef8f4}
+h3{margin:25px 0 0}
+
+</style><header><strong>CommerceIQ</strong><small>Indian skincare retail &nbsp; / &nbsp; Simulated data &nbsp; / &nbsp; Jan 2024 – Dec 2025 &nbsp; / &nbsp; INR</small><nav></nav></header><main></main>
+<script>
+const pages = DATA_HERE;
+const fmt = x => x == null ? '—' : x.toLocaleString('en-IN', {
+    maximumFractionDigits: 2
+});
+const table = a => '<section><table><tr>' + Object.keys(a[0]).map(k => '<th>' + k + '</th>').join('') + '</tr>' + a.map(r => '<tr>' + Object.values(r).map(v => '<td>' + fmt(v) + '</td>').join('') + '</tr>').join('') + '</table></section>';
+
+function show(n) {
+    document.querySelector('nav').innerHTML = pages.map(([name], i) => '<button class="' + (n === i ? 'active' : '') + '" onclick="show(' + i + ')">' + name + '</button>').join('');
+    let [name, q, a, key, note, b] = pages[n], opts = Object.keys(a[0]).filter(k => a.some(r => typeof r[k] == 'number'));
+    let cards = ['Revenue', 'Orders', 'NewBuyers', 'Contribution'].map(k => '<div class=card>' + (k === 'NewBuyers' ? 'Unique buyers' : k) + '<b>' + fmt(a.reduce((s, r) => s + r[k], 0)) + '</b></div>').join('');
+    document.querySelector('main').innerHTML = '<h1>' + q + '</h1><p>' + note + '</p>' + (n === 0 ? '<div class=cards>' + cards + '</div>' : '') + '<section><label>Compare &nbsp;<select>' + opts.map(k => '<option>' + k + '</option>').join('') + '</select></label><div id="bars"></div></section>' + table(a) + (b.length ? '<h3>' + ({
+        0: 'Weekly comparison',
+        2: 'Repeat purchases by cohort',
+        6: 'Forecast errors'
+    })[n] + '</h3>' + table(b) : '');
+    let sel = document.querySelector('select');
+    sel.value = key;
+    sel.onchange = () => {
+        let k = sel.value,
+            negative = a.some(r => r[k] < 0),
+            max = Math.max(1, ...a.map(r => Math.abs(r[k])));
+        document.querySelector('#bars').innerHTML = a.map(r => '<div class=row><span>' + Object.values(r)[0] + '</span><div class=track><i style="width:' + (negative ? 50 : 100) * Math.abs(r[k]) / max + '%;margin-left:' + (negative ? (r[k] < 0 ? 50 - 50 * Math.abs(r[k]) / max : 50) : 0) + '%;background:' + (r[k] < 0 ? '#c05435' : '#098673') + '"></i></div><span style="text-align:right">' + fmt(r[k]) + '</span></div>').join('')
+    };
+    sel.onchange()
+}
+show(0)
+</script></html>

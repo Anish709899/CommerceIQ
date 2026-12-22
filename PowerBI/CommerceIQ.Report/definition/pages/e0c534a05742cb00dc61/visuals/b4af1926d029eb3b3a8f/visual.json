@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "b4af1926d029eb3b3a8f",
+  "position": {
+    "x": 20,
+    "y": 465,
+    "width": 1240,
+    "height": 240,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ads"
+                    }
+                  },
+                  "Property": "Source"
+                }
+              },
+              "queryRef": "Ads.Source",
+              "nativeQueryRef": "Source"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ads"
+                    }
+                  },
+                  "Property": "After ads"
+                }
+              },
+              "queryRef": "Ads.After ads",
+              "nativeQueryRef": "After ads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ads"
+                    }
+                  },
+                  "Property": "ROAS"
+                }
+              },
+              "queryRef": "Ads.ROAS",
+              "nativeQueryRef": "ROAS"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ads"
+                    }
+                  },
+                  "Property": "Acquisition cost"
+                }
+              },
+              "queryRef": "Ads.Acquisition cost",
+              "nativeQueryRef": "Acquisition cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ads"
+                    }
+                  },
+                  "Property": "Ad spend"
+                }
+              },
+              "queryRef": "Ads.Ad spend",
+              "nativeQueryRef": "Ad spend"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CommerceIQ     /     Simulated data     /     2024 to 2025     /     INR'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#233B50'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
